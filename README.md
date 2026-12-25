@@ -12,9 +12,9 @@ Standalone Lean 4 formalization packaged for the Palomar Registry (`formalizatio
 - **Comparator config:** `comparator.json` (`Challenge` vs `Solution`)
 
 ## Headline Challenge Theorems (Zero Custom Definitions, Literal `Nat.Perfect N`)
-- `OddPerfect.Palomar.odd_perfect_five_sixteenths_from_explicit_abc` — Every prime divisor `P | N` of an odd `Nat.Perfect N` satisfies `P^16 <= K * N^5`, parameterized over an explicit `abc` bound matching `openai/math@25d68c07`.
-- `OddPerfect.Palomar.bsplit24_literal_nat_perfect` — Every odd `Nat.Perfect N` with regular exponents in `{2, 4}` has at least `4` composite regular divisor sums (Euler exponent unrestricted).
-- `OddPerfect.Palomar.bsplit246_literal_nat_perfect` — Every odd `Nat.Perfect N` with regular exponents in `{2, 4, 6}` has at least `3` composite regular divisor sums (Euler exponent unrestricted).
+- `OddPerfect.Palomar.odd_perfect_five_sixteenths_from_explicit_abc` — Conditional on an explicit `abc` hypothesis (`c <= cutoff(delta) * rad(abc)^(1 + delta)` for all `delta > 0`, used at `delta = 1/1000`), every prime divisor `P | N` of an odd `Nat.Perfect N` satisfies `P^16 <= K * N^5`. This repository does not discharge the `abc` hypothesis.
+- `OddPerfect.Palomar.bsplit24_literal_nat_perfect` — Unconditional: every odd `Nat.Perfect N` with regular exponents in `{2, 4}` has at least `4` composite regular divisor sums (Euler exponent unrestricted).
+- `OddPerfect.Palomar.bsplit246_literal_nat_perfect` — Unconditional: every odd `Nat.Perfect N` with regular exponents in `{2, 4, 6}` has at least `3` composite regular divisor sums (Euler exponent unrestricted).
 
 ## Reproduction & Verification
 ```bash
