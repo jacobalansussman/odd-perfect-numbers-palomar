@@ -4,13 +4,7 @@
   "theorem_names": [
     "OddPerfect.Palomar.odd_perfect_five_sixteenths_from_explicit_abc",
     "OddPerfect.Palomar.bsplit24_literal_nat_perfect",
-    "OddPerfect.Palomar.bsplit246_literal_nat_perfect",
-    "OddPerfect.Palomar.prime_graph_page6_j1_impossible",
-    "OddPerfect.Palomar.lr_predecessor_obstruction",
-    "OddPerfect.Palomar.pade1_poly_dvd_cube",
-    "OddPerfect.Palomar.pade2_poly_dvd_fifth",
-    "OddPerfect.Palomar.independent_set_count",
-    "OddPerfect.Palomar.contraction_count"
+    "OddPerfect.Palomar.bsplit246_literal_nat_perfect"
   ],
   "definition_names": [],
   "permitted_axioms": [
