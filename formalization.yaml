@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Prime divisors and reciprocal divisibility in odd perfect numbers"
+  description: >-
+    Machine-verified Lean 4 formalization of prime-divisor bounds, supply-graph
+    cycle-rank inequalities, and composite divisor-sum lower bounds for odd
+    perfect numbers. Exposes nine zero-custom-definition headline theorems:
+    (1) the P^16 <= K * N^5 prime-multiplier bound parameterized over an explicit
+    abc inequality matching OpenAI's explicit_abc_bound interface; (2)-(3)
+    unconditional Nat.Perfect N composite-row lower bounds (b(N) >= 4 for
+    regular exponents in {2,4} and b(N) >= 3 for {2,4,6}, for every Euler
+    exponent); (4)-(5) mod-t^2 and mod-w^2 obstructions ruling out the j=1
+    prime-graph branch and left-right predecessors; (6)-(7) Z[X] Pade
+    polynomial congruences modulo X^3 and X^5; and (8)-(9) the 5c - 3 + 3r and
+    34c - 20 supply-graph counting implications.
+  authors: ["Jacob Sussman"]
+  responsible_maintainers: ["Jacob Sussman"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "cs.LO"]
+  msc2020: ["11A25", "11D61", "68V20"]
+sources:
+  - title: "Prime divisors and reciprocal divisibility in odd perfect numbers"
+    authors: ["Jacob Sussman"]
+    id: "https://github.com/jacobalansussman/odd-perfect-numbers"
+    type: paper
+    relationship: adapts
+    location: "Sections 3-6 and Appendices A-B"
+    note: "Companion manuscript and repository (Lean 4.37.1, Mathlib 58f6e1ab)."
+  - title: "Effective abc inequality in Lean (openai/math)"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ABC/Effective/Main.lean"
+    type: other
+    relationship: background
+    location: "OAI.NumberTheory.ABC.Effective.explicit_abc_bound"
+    note: "Discharges the explicit abc hypothesis of odd_perfect_five_sixteenths_from_explicit_abc in the companion Lean 4.34.1 project."
+related_formalizations:
+  - id: "https://github.com/jacobalansussman/odd-perfect-numbers/tree/main/abc"
+    relationship: adapts
+    note: "Companion Lean v4.34.1 project (V79Unconditional.Main) specializing OpenAI's explicit_abc_bound at delta = 1/1000 to yield unconditional odd_perfect_five_sixteenths_unconditional."
+status:
+  scope: >-
+    All nine Challenge theorems in OddPerfect.Palomar use zero custom definitions
+    (pure Lean/Mathlib types only). odd_perfect_five_sixteenths_from_explicit_abc
+    takes the explicit abc inequality (matching OAI.NumberTheory.ABC.Effective.explicit_abc_bound)
+    as a hypothesis; bsplit24_literal_nat_perfect and bsplit246_literal_nat_perfect
+    are unconditional theorems on literal Nat.Perfect N and Odd N under the stated
+    even-exponent restrictions; prime_graph_page6_j1_impossible, lr_predecessor_obstruction,
+    pade1_poly_dvd_cube, and pade2_poly_dvd_fifth are unconditional algebraic and
+    number-theoretic lemmas; independent_set_count and contraction_count prove the
+    final arithmetic implications in the supply-graph cycle-rank arguments.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini", "ChatGPT"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Packaged from the audited odd-perfect-numbers Lean v4.37.1 library with
+        module headers, zero-custom-definition Challenge interface, strict
+        -DautoImplicit=false -DwarningAsError=true checks on wrapper modules,
+        and leanchecker --verbose --fresh Compare replay.
+  notes: >-
+    Directed and reviewed by Jacob Sussman. Zero sorry outside Challenge.lean,
+    zero custom axioms, and standard Lean axioms [propext, Quot.sound, Classical.choice] only.
+fidelity:
+  divergences: >-
+    None on the nine Challenge statements; OpenAIExplicitABCBound is inlined as a
+    pure-Mathlib hypothesis in Challenge.lean because openai/math is pinned to
+    Lean v4.34.1 (verified separately in abc/V79Unconditional.Main).
+review:
+  status: agent-reviewed
+  reviewers: ["Gemini"]
+  notes: >-
+    Verified module headers, formalization.yaml v0.4 schema, zero-cheat token scan
+    outside Challenge.lean, Lake compilation on Lean v4.37.1, and leanchecker replay.
+alignment:
+  namespace: OddPerfect.Palomar
+  statements:
+    - source: "Companion manuscript (PrimeDivisors) — odd_perfect_five_sixteenths_from_explicit_abc"
+      lean: OddPerfect.Palomar.odd_perfect_five_sixteenths_from_explicit_abc
+      module: Solution
+      status: proved
+      note: "Zero custom definitions in the Challenge statement; verified against Challenge.lean."
+    - source: "Companion manuscript (PrimeDivisors) — bsplit24_literal_nat_perfect"
+      lean: OddPerfect.Palomar.bsplit24_literal_nat_perfect
+      module: Solution
+      status: proved
+      note: "Zero custom definitions in the Challenge statement; verified against Challenge.lean."
+    - source: "Companion manuscript (PrimeDivisors) — bsplit246_literal_nat_perfect"
+      lean: OddPerfect.Palomar.bsplit246_literal_nat_perfect
+      module: Solution
+      status: proved
+      note: "Zero custom definitions in the Challenge statement; verified against Challenge.lean."
+    - source: "Companion manuscript (PrimeDivisors) — prime_graph_page6_j1_impossible"
+      lean: OddPerfect.Palomar.prime_graph_page6_j1_impossible
+      module: Solution
+      status: proved
+      note: "Zero custom definitions in the Challenge statement; verified against Challenge.lean."
+    - source: "Companion manuscript (PrimeDivisors) — lr_predecessor_obstruction"
+      lean: OddPerfect.Palomar.lr_predecessor_obstruction
+      module: Solution
+      status: proved
+      note: "Zero custom definitions in the Challenge statement; verified against Challenge.lean."
+    - source: "Companion manuscript (PrimeDivisors) — pade1_poly_dvd_cube"
+      lean: OddPerfect.Palomar.pade1_poly_dvd_cube
+      module: Solution
+      status: proved
+      note: "Zero custom definitions in the Challenge statement; verified against Challenge.lean."
+    - source: "Companion manuscript (PrimeDivisors) — pade2_poly_dvd_fifth"
+      lean: OddPerfect.Palomar.pade2_poly_dvd_fifth
+      module: Solution
+      status: proved
+      note: "Zero custom definitions in the Challenge statement; verified against Challenge.lean."
+    - source: "Companion manuscript (PrimeDivisors) — independent_set_count"
+      lean: OddPerfect.Palomar.independent_set_count
+      module: Solution
+      status: proved
+      note: "Zero custom definitions in the Challenge statement; verified against Challenge.lean."
+    - source: "Companion manuscript (PrimeDivisors) — contraction_count"
+      lean: OddPerfect.Palomar.contraction_count
+      module: Solution
+      status: proved
+      note: "Zero custom definitions in the Challenge statement; verified against Challenge.lean."
+acknowledgements: "Lean and Mathlib contributors."
